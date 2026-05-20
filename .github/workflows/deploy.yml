@@ -3,13 +3,14 @@ name: Deploy Hexo Blog
 on:
   push:
     branches:
-      - master
+      - master  # 当您推送代码到 blog-source 仓库的 master 分支时触发
 
 jobs:
-  deploy:
+  build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
         with:
           submodules: false
 
@@ -21,7 +22,7 @@ jobs:
       - name: Install Dependencies
         run: npm install
 
-      - name: Clean and Generate
+      - name: Generate Static Files with Hexo
         run: |
           npx hexo clean
           npx hexo generate
@@ -29,7 +30,13 @@ jobs:
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         with:
+          # 使用您已配置好的 Secret
           personal_token: ${{ secrets.MY_PAT }}
+          # 指定要推送到哪个仓库
           external_repository: w11w-1/w11w-1.github.io
+          # 指定要推送哪个文件夹里的内容 (Hexo 默认生成到 public 文件夹)
           publish_dir: ./public
+          # 指定推送到 Pages 仓库的哪个分支
           publish_branch: master
+          # 可选：如果您有自定义域名，可以取消注释并填写
+          # cname: your-domain.com
