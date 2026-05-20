@@ -11,7 +11,7 @@
 
 nav:
   # Navigation bar logo image
-  logo: https://img.cdn1.vip/i/6a0d7650b6f1a_1779267152.webp
+  logo: https://img.cdn1.vip/i/6a0da8e5049f2_1779280101.webp
   display_title: true
   display_post_title: true
   # Whether to fix navigation bar
@@ -295,7 +295,7 @@ aside:
       enable: true
       icon: fab fa-github
       text: Follow Me
-      link: https://github.com/xxxxxx
+      link: https://github.com/w11w-1
   card_announcement:
     enable: true
     content: This is my Blog
